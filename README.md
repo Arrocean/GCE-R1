@@ -12,7 +12,7 @@ The first stage starts with a single-trit standard cell. CELL-01 Rev.A in `circu
 
 ## Documentation
 
-See `docs/` for the architecture, interfaces, electrical constraints, device budget, and verification boundaries. SPICE candidates are in `circuits/spice/`; the original CELL-01 Rev.A design files are archived in `circuits/spice/cells/cell01_revA/`.
+See `docs/` for the architecture, interfaces, electrical constraints, device budget, and verification boundaries. SPICE candidates are in `circuits/spice/`; CELL-01 Rev.A history and the Rev.B candidate are archived in `circuits/spice/cells/cell01_revA/` and `circuits/spice/cells/cell01_revB/`.
 
 Chinese documentation: [README.zh_CN.md](README.zh_CN.md). Chinese contribution guide: [CONTRIBUTING.zh_CN.md](CONTRIBUTING.zh_CN.md).
 

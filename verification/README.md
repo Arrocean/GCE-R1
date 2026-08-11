@@ -10,4 +10,4 @@ Verification order:
 4. CELL-02: `VALID/FULL/READY` blocking, recovery, reset, and single stepping;
 5. Ten CELL-01 instances in parallel: complete 10-trit link and backplane load.
 
-CELL-01 acceptance conditions and the candidate netlist are described in `docs/circuits/cell-01.md` and `circuits/spice/cells/cell01_revA/README.md`. No SPICE or physical test is currently claimed to have passed.
+CELL-01 acceptance conditions and candidate netlists are described in `docs/circuits/cell-01.md`, `circuits/spice/cells/cell01_revA/README.md`, and `circuits/spice/cells/cell01_revB/README.md`. No SPICE or physical test is currently claimed to have passed.

@@ -6,4 +6,4 @@
 - `arithmetic.md`: single-trit full-adder verification boundary;
 - `transistor-model.md`: device models and sweep requirements.
 
-Transistor-level archives are in `circuits/spice/`, which currently contains only candidate CELL-01 Rev.A material.
+Transistor-level archives are in `circuits/spice/`, which contains the CELL-01 Rev.A history and the active CELL-01 Rev.B TX/interlock candidate. Neither revision is validated.
