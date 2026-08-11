@@ -11,6 +11,6 @@
 | CTN2 | `docs/microarchitecture/ctn2.md` | Flow-control actor semantics |
 | ASN-C | `docs/microarchitecture/asn-c.md` | State machine and status codes |
 | System control | `docs/microarchitecture/system-controller.md` | Startup, watchdog, and error freeze |
-| CELL-01 | `circuits/spice/cells/cell01_revA/` | Candidate netlist and schematic source |
+| CELL-01 | `circuits/spice/cells/cell01_revA/`, `circuits/spice/cells/cell01_revB/` | Rev.A history; Rev.B TX/interlock candidate, testbench, and `.meas` checklist |
 | 6000-transistor budget | `docs/specification/power-and-budget.md` | Target budget and release gate |
 | Hardware acceptance | `docs/verification-plan.md`, `verification/` | Stages and exit conditions |

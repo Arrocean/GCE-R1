@@ -112,8 +112,9 @@ gce-r1/
 Current implementation priorities:
 
 1. `circuits/spice/cells/cell01_revA/`: external CELL-01 Rev.A design archive;
-2. `docs/`: frozen architecture, interfaces, electrical constraints, device budget, and verification plan;
-3. `verification/`: SPICE, standard-cell, and physical-board verification records;
-4. `circuits/spice/cells/cell02/`, complete CTN/ASN PCBs, and hardware test material will proceed after CELL-01 acceptance.
+2. `circuits/spice/cells/cell01_revB/`: active CELL-01 TX/interlock candidate, testbench, and acceptance checklist;
+3. `docs/`: frozen architecture, interfaces, electrical constraints, device budget, and verification plan;
+4. `verification/`: SPICE, standard-cell, and physical-board verification records;
+5. `circuits/spice/cells/cell02/`, complete CTN/ASN PCBs, and hardware test material will proceed after CELL-01 acceptance.
 
 The `fpga/`, `rtl/`, and tool directories are not part of the current discrete-transistor board deliverable and should be enabled only if future hardware verification requires them.

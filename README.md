@@ -18,8 +18,8 @@ Chinese documentation: [README.zh_CN.md](README.zh_CN.md). Chinese contribution 
 
 ## Current Stage
 
-1. CELL-01: candidate single-trit receiver, P/N latch, and output driver;
-2. CELL-02: a separately designed `VALID/FULL/READY` control cell;
-3. Next: single-trit SPICE sweeps, the 10-trit link, and a physical standard-cell board.
+1. CELL-01 Rev.A: preserved as the original candidate topology;
+2. CELL-01 Rev.B: candidate `TRIT_TX` revision with `VN3` negative control and hard P/N inhibit;
+3. Next: Rev.B SPICE acceptance sweeps, then `FULL1` and CELL-02 design.
 
 This project does not promise a modern operating system, binary ISA, dynamic scheduling, or MHz-class performance. 6000 transistors is the absolute limit of the frozen architecture.

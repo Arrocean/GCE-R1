@@ -5,8 +5,11 @@
 | Stage | Device under test | Pass condition |
 |---|---|---|
 | 0 | Schematic and netlist review | Interfaces, ground, power, and component designators are unambiguous |
-| 1 | Single-trit RX/HOLD/TX | N/Z/P levels, P/N interlock, and 1-second hold meet the targets |
-| 2 | CELL-02 control cell | `VALID/READY` neither loses nor duplicates tokens during blocking, recovery, reset, or stepping |
+| 1A | CELL-01 Rev.B `TRIT_TX` | VN3-referenced negative sink, OE disable, P/N hard inhibit, and safe illegal-state output meet the targets |
+| 1B | CELL-01 Rev.B full RX/HOLD/TX | N/Z/P levels, P/N state error, and 1-second hold meet the targets |
+| 1C | CELL-01 Rev.B electrical sweeps | Temperature, beta, resistor, supply, load, and fault-current sweeps pass |
+| 2A | `FULL1` binary latch | Set, clear, reset, and non-overlap phase behavior are demonstrated |
+| 2B | CELL-02 control cell | `VALID/READY` neither loses nor duplicates tokens during blocking, recovery, reset, or stepping |
 | 3 | 10-trit channel | Full N/Z/P, alternating, random, and long-blocking sequences remain stable |
 | 4 | Single-trit full adder | All 27 input truth-table cases are correct and tolerance windows do not overlap |
 | 5 | CTN0/CTN1/CTN2 standard nodes | Function, output backpressure, and error freeze are correct |
@@ -16,7 +19,7 @@
 
 ## Minimum SPICE Coverage
 
-CELL-01 and the full adder must cover DC operating points, N/Z/P transients, actual device models, temperatures `-10/25/60 C`, resistor tolerances, beta variation, `+-5%` supply variation, load variation, and worst-case switching. All waveforms and `.meas` results belong in `verification/`; untested items must not be marked `PASS`.
+CELL-01 Rev.B and the full adder must cover DC operating points, N/Z/P transients, actual device models, temperatures `-10/25/60 C`, resistor tolerances, beta variation, `+-5%` supply variation, load variation, and worst-case switching. All waveforms and `.meas` results belong in `verification/`; untested items must not be marked `PASS`.
 
 ## Exit Conditions
 
