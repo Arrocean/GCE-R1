@@ -1,0 +1,203 @@
+\documentclass[a4paper,landscape]{article}
+\usepackage[margin=8mm]{geometry}
+\usepackage[american]{circuitikz}
+\usepackage{booktabs}
+\pagestyle{plain}
+\setlength{\parindent}{0pt}
+\begin{document}
+
+\begin{center}
+{\LARGE GCE-R1 CELL-01 Rev.A}\par
+{\large One-trit physical data cell: RX - P/N HOLD - TX}\par
+\end{center}
+
+\begin{center}
+\begin{tikzpicture}[>=latex,thick]
+\node[draw,minimum width=3.4cm,minimum height=1.8cm,align=center] (rx) at (0,0) {TRIT\_RX\\2 differential pairs};
+\node[draw,minimum width=4.0cm,minimum height=1.8cm,align=center] (hold) at (6,0) {TRIT\_HOLD\\DTL decoder + 2 SR latches};
+\node[draw,minimum width=3.8cm,minimum height=1.8cm,align=center] (tx) at (12,0) {TRIT\_TX\\level-shifted rail drivers};
+\draw[->] (-3,0) node[left]{$V_{IN}$} -- (rx);
+\draw[->] (rx) -- node[above]{$P,N$} (hold);
+\draw[->] (hold) -- node[above]{$P_L,N_L$} (tx);
+\draw[->] (tx) -- (15.5,0) node[right]{$V_{OUT}$};
+\draw[->] (6,-2) node[below]{CAP} -- (hold.south);
+\draw[->] (12,-2) node[below]{OE} -- (tx.south);
+\end{tikzpicture}
+\end{center}
+
+\vspace{3mm}
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+Trit & Nominal voltage & Receiver rule & Internal state $(P_L,N_L)$\\
+\midrule
+N & $-3.0$ V & $V<-1.5$ V & $(0,1)$\\
+Z & $0$ V & $-1.5\le V\le+1.5$ V & $(0,0)$\\
+P & $+3.0$ V & $V>+1.5$ V & $(1,0)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\vspace{4mm}
+\textbf{Rev.A constraints.} Control logic uses 0/5 V. Data uses $-3/0/+3$ V. Output rail branches contain 1 k$\Omega$ fault-current resistors. Values are provisional and must be verified with exact device models and a single-cell bench board.
+
+\vspace{5mm}
+\begin{center}{\Large TRIT\_RX transistor-level receiver}\end{center}
+\begin{circuitikz}[american,scale=0.78,transform shape]
+\draw (-1,5) node[left]{+5 V} -- (24,5);
+\draw (-1,-4) node[left]{-5 V} -- (24,-4);
+\draw (-1,-2.7) node[left]{0 V} -- (24,-2.7);
+
+% Positive threshold pair
+\node[npn] (Q1) at (2,1.2) {};
+\node[npn,xscale=-1] (Q2) at (5,1.2) {};
+\draw (Q1.C) to[R,l=10 k$\Omega$] (2,5);
+\draw (Q2.C) to[R,l=10 k$\Omega$] (5,5);
+\draw (Q1.E) -- (3.5,0) -- (Q2.E);
+\draw (3.5,0) to[R,l_=22 k$\Omega$] (3.5,-4);
+\draw (Q1.B) -- (0,1.2) node[left]{$V_{IN}$};
+\draw (Q2.B) -- (7,1.2) node[right]{$+1.5$ V};
+\node[npn] (Q3) at (10,1.2) {};
+\draw (Q1.C) to[R,l=22 k$\Omega$] (Q3.B);
+\draw (Q3.B) to[R,l_=100 k$\Omega$] (10,-2.7);
+\draw (Q3.E) -- (10,-2.7);
+\draw (Q3.C) to[R,l=10 k$\Omega$] (10,5);
+\draw (Q3.C) -- (12,2.2) node[right]{$P$};
+
+% Negative threshold pair
+\node[npn] (Q4) at (14,-0.8) {};
+\node[npn,xscale=-1] (Q5) at (17,-0.8) {};
+\draw (Q4.C) to[R,l=10 k$\Omega$] (14,5);
+\draw (Q5.C) to[R,l=10 k$\Omega$] (17,5);
+\draw (Q4.E) -- (15.5,-2.0) -- (Q5.E);
+\draw (15.5,-2.0) to[R,l_=22 k$\Omega$] (15.5,-4);
+\draw (Q4.B) -- (12,-0.8) node[left]{$V_{IN}$};
+\draw (Q5.B) -- (19,-0.8) node[right]{$-1.5$ V};
+\node[npn] (Q6) at (22,-0.8) {};
+\draw (Q5.C) to[R,l=22 k$\Omega$] (Q6.B);
+\draw (Q6.B) to[R,l_=100 k$\Omega$] (22,-2.7);
+\draw (Q6.E) -- (22,-2.7);
+\draw (Q6.C) to[R,l=10 k$\Omega$] (22,5);
+\draw (Q6.C) -- (24,0.2) node[right]{$N$};
+\end{circuitikz}
+
+\newpage
+\begin{center}{\Large TRIT\_HOLD transistor-level standard cells}\end{center}
+
+\textbf{DTL AND2 cell (four instances: CAP/P, CAP/$\overline P$, CAP/N, CAP/$\overline N$)}
+\begin{circuitikz}[american,scale=0.72,transform shape]
+\draw (0,5) node[left]{+5 V} -- (13,5);
+\draw (0,-2) node[left]{0 V} -- (13,-2);
+\draw (2,5) to[R,l=22 k$\Omega$] (2,3) coordinate(X);
+\draw (X) to[D,l_=D1] (0.5,3) node[left]{A};
+\draw (X) to[D,l=D2] (0.5,2) node[left]{B};
+\draw (X) to[D,l=D3] (3.4,3) to[D,l=D4] (4.8,3) to[R,l=10 k$\Omega$] (6.1,3);
+\node[npn] (QN) at (6.8,1.4) {};
+\draw (6.1,3) -- (QN.B);
+\draw (QN.B) to[R,l_=100 k$\Omega$] (6.8,-2);
+\draw (QN.E) -- (6.8,-2);
+\draw (QN.C) to[R,l=10 k$\Omega$] (6.8,5);
+\node[npn] (QI) at (10.2,1.4) {};
+\draw (QN.C) to[R,l=22 k$\Omega$] (QI.B);
+\draw (QI.B) to[R,l_=100 k$\Omega$] (10.2,-2);
+\draw (QI.E) -- (10.2,-2);
+\draw (QI.C) to[R,l=10 k$\Omega$] (10.2,5);
+\draw (QI.C) -- (12.8,2.5) node[right]{Y=A AND B};
+\end{circuitikz}
+
+\vspace{4mm}
+\textbf{Cross-coupled binary SR latch (two instances, one for P and one for N)}
+\begin{circuitikz}[american,scale=0.72,transform shape]
+\draw (0,5) node[left]{+5 V} -- (15,5);
+\draw (0,-2) node[left]{0 V} -- (15,-2);
+\node[npn] (QA) at (5,1.2) {};
+\node[npn,xscale=-1] (QB) at (10,1.2) {};
+\draw (QA.C) to[R,l=10 k$\Omega$] (5,5);
+\draw (QB.C) to[R,l=10 k$\Omega$] (10,5);
+\draw (QA.E) -- (5,-2);
+\draw (QB.E) -- (10,-2);
+\draw (QB.C) to[R,l=47 k$\Omega$] (QA.B);
+\draw (QA.C) to[R,l_=47 k$\Omega$] (QB.B);
+\draw (QA.B) to[R,l_=100 k$\Omega$] (5,-2);
+\draw (QB.B) to[R,l=100 k$\Omega$] (10,-2);
+\draw (QA.C) -- (3.2,3.2) node[left]{Q};
+\draw (QB.C) -- (11.8,3.2) node[right]{$\overline Q$};
+\node[npn] (QSET) at (12.8,0) {};
+\draw (QSET.C) -- (QB.C);
+\draw (QSET.E) -- (12.8,-2);
+\draw (15,0) node[right]{SET} to[R,l_=10 k$\Omega$] (QSET.B);
+\node[npn,xscale=-1] (QRST) at (2.2,0) {};
+\draw (QRST.C) -- (QA.C);
+\draw (QRST.E) -- (2.2,-2);
+\draw (0,0) node[left]{RESET} to[R,l=10 k$\Omega$] (QRST.B);
+\end{circuitikz}
+
+\vspace{4mm}
+\begin{center}
+\begin{tikzpicture}[>=latex,thick]
+\node[draw,align=center] (PAND) at (0,2) {AND2\\CAP,P};
+\node[draw,align=center] (PBAND) at (0,0.4) {AND2\\CAP,$\overline P$};
+\node[draw,align=center] (NAND) at (0,-1.2) {AND2\\CAP,N};
+\node[draw,align=center] (NBAND) at (0,-2.8) {AND2\\CAP,$\overline N$};
+\node[draw,minimum width=3cm,minimum height=1.3cm,align=center] (PL) at (5,1.2) {P SR latch\\Q=$P_L$};
+\node[draw,minimum width=3cm,minimum height=1.3cm,align=center] (NL) at (5,-2.0) {N SR latch\\Q=$N_L$};
+\draw[->] (PAND) -- node[above]{SET} (PL);
+\draw[->] (PBAND) -- node[below]{RESET} (PL);
+\draw[->] (NAND) -- node[above]{SET} (NL);
+\draw[->] (NBAND) -- node[below]{RESET} (NL);
+\draw[->] (PL) -- (8,1.2) node[right]{$P_L$};
+\draw[->] (NL) -- (8,-2.0) node[right]{$N_L$};
+\end{tikzpicture}
+\end{center}
+
+\newpage
+\begin{center}{\Large TRIT\_TX current-limited transistor output driver}\end{center}
+\begin{circuitikz}[american,scale=0.78,transform shape]
+\draw (-1,5) node[left]{+5 V logic} -- (24,5);
+\draw (-1,3.4) node[left]{+3 V} -- (24,3.4);
+\draw (-1,-1.5) node[left]{0 V} -- (24,-1.5);
+\draw (-1,-4.5) node[left]{-3 V} -- (24,-4.5);
+
+\node[draw,align=center] (PG) at (2,2) {AND2\\$P_G=P_L\land OE$};
+\node[draw,align=center] (NG) at (2,-2.8) {AND2\\$N_G=N_L\land OE$};
+
+% Positive path
+\node[npn] (QPC) at (6,1.5) {};
+\draw (PG.east) to[R,l=22 k$\Omega$] (QPC.B);
+\draw (QPC.B) to[R,l_=100 k$\Omega$] (6,-1.5);
+\draw (QPC.E) -- (6,-1.5);
+\node[pnp] (QPD) at (11,2.0) {};
+\draw (QPD.E) -- (11,3.4);
+\draw (QPD.B) to[R,l=47 k$\Omega$] (11,3.4);
+\draw (QPD.B) to[R,l_=10 k$\Omega$] (QPC.C);
+\draw (QPD.C) to[R,l=1 k$\Omega$] (15,0.8) coordinate(OUT);
+
+% Negative path
+\node[npn] (QNI) at (6,-2.8) {};
+\draw (NG.east) to[R,l=47 k$\Omega$] (QNI.B);
+\draw (QNI.B) to[R,l_=100 k$\Omega$] (6,-4.5);
+\draw (QNI.E) -- (6,-4.5);
+\node[pnp] (QNS) at (10,-2.0) {};
+\draw (QNS.E) -- (10,-1.5);
+\draw (QNS.B) to[R,l=47 k$\Omega$] (10,-1.5);
+\draw (QNS.B) to[R,l_=10 k$\Omega$] (QNI.C);
+\node[npn] (QND) at (13,-2.8) {};
+\draw (QND.E) -- (13,-4.5);
+\draw (QND.B) to[R,l_=47 k$\Omega$] (13,-4.5);
+\draw (QND.B) to[R,l=10 k$\Omega$] (QNS.C);
+\draw (QND.C) to[R,l_=1 k$\Omega$] (OUT);
+
+% Output return
+\draw (OUT) -- (19,0.8) node[right]{$V_{OUT}$};
+\draw (OUT) to[R,l=22 k$\Omega$] (15,-1.5);
+\draw (OUT) to[C,l_=50 pF] (18,-1.5);
+
+\node[draw,align=left,text width=7.5cm] at (21,-2.7) {
+Rev.A safety behavior:\\
+- OE=0 disables both rail branches; 22 k$\Omega$ returns the line to zero.\\
+- Each active branch has 1 k$\Omega$ series resistance.\\
+- If $P_L=N_L=1$, current remains limited to a few mA.\\
+- Expected loaded levels must be confirmed by SPICE and bench measurement.};
+\end{circuitikz}
+
+\end{document}

@@ -1,0 +1,6 @@
+* GCE-R1 candidate device models
+* These are nominal simulation models, not production-device guarantees.
+* Replace with the purchased batch model before sign-off.
+.model GCE_QN NPN(IS=1e-14 BF=160 VAF=90 CJE=10p CJC=5p TF=0.6n TR=120n)
+.model GCE_QP PNP(IS=1e-14 BF=100 VAF=50 CJE=15p CJC=7p TF=1n TR=180n)
+.model GCE_DSW D(IS=2.5n RS=0.6 N=1.75 CJO=2p TT=4n)
